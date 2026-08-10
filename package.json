@@ -1,0 +1,19 @@
+{
+  "name": "swipe-movie-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end and API tests for swipe-movie.app",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:e2e": "playwright test tests/e2e",
+    "test:headed": "playwright test tests/e2e --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
