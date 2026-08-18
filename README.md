@@ -36,7 +36,29 @@ first-class target.
 | First paint | the card renders, the poster actually decodes (`naturalWidth > 0`, so a broken `src` cannot pass), both swipe actions and the content-type tabs are present |
 | Swiping | like and skip each advance the deck; four consecutive swipes never repeat a title, which would mean the deck is not advancing |
 | Guest mode | a signed-out visitor can browse and swipe with no auth wall between the tap and the next card |
-| Routing | `/` is public; `/collection`, `/social` and `/profile` each redirect a guest to `/login` — the browser-side mirror of the API auth guards |
+| Routing | `/` serves the landing page and `/?app=1` the deck, both public; `/collection`, `/social` and `/profile` each redirect a guest to `/login` — the browser-side mirror of the API auth guards |
+| Landing page | the hero and collection sections render, collection links resolve rather than 404, and the page routes into the app |
+
+## When the product moved
+
+In August the app was restructured: `/` became a marketing landing page built
+around shareable collections, and the swipe deck moved behind `?app=1`. The
+nightly run caught it the next morning — ten browser tests failed on
+`.swipe-card-area` no longer existing, while every API test stayed green, which
+placed the change in the frontend before anyone opened the site.
+
+Fixing it surfaced two things worth keeping:
+
+**The auth entry is mirrored.** The header renders both a `Log in` link and an
+in-app `Sign In` button, hiding whichever one does not belong to that viewport.
+A single locator filtered on visibility now covers desktop and mobile, instead
+of one test per platform.
+
+**Navigation resolves before the view renders.** Reading `innerText` straight
+after `goto()` returns an empty string on this SPA, which looks identical to a
+broken page. `waitForContent()` polls instead of guessing.
+
+The deck entry point lives in `tests/e2e/app.ts`, so the next move costs one line.
 
 ## Notes from building this
 

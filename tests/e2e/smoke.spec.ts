@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { APP } from './app';
 
-test.describe('Home — first paint', () => {
+test.describe('Swipe deck — first paint', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(APP);
   });
 
   test('the page loads and identifies itself', async ({ page }) => {
@@ -59,7 +60,7 @@ test.describe('Home — first paint', () => {
       errors.push(text);
     });
 
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto(APP, { waitUntil: 'networkidle' });
     expect(errors, `unexpected console errors:\n${errors.join('\n')}`).toHaveLength(0);
   });
 });
