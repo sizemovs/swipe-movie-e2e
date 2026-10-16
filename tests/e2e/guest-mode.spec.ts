@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test';
-import { APP, deckTitle, loginEntry } from './app';
+import { test, expect } from './test';
+import { APP, deckAction, deckTitle, loginEntry } from './app';
 
 // App Store review rejected the first submission because the app demanded a
 // login before showing anything. Guest mode was the fix, so these tests guard
@@ -12,7 +12,7 @@ test.describe('Guest mode', () => {
     await expect(deckTitle(page)).toBeVisible();
 
     const before = await deckTitle(page).textContent();
-    await page.locator('.action-circle', { hasText: '♥' }).click();
+    await deckAction(page, 'Like').click();
 
     // No auth wall should appear between the tap and the next card.
     await expect(deckTitle(page)).not.toHaveText(before ?? '', { timeout: 15_000 });

@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test';
-import { APP } from './app';
+import { test, expect } from './test';
+import { APP, deckAction } from './app';
 
 test.describe('Swipe deck — first paint', () => {
   test.beforeEach(async ({ page }) => {
@@ -29,14 +29,16 @@ test.describe('Swipe deck — first paint', () => {
       .toBeGreaterThan(0);
   });
 
-  test('both swipe actions are available', async ({ page }) => {
-    await expect(page.locator('.action-circle', { hasText: '♥' })).toBeVisible();
-    await expect(page.locator('.action-circle', { hasText: '✕' })).toBeVisible();
+  test('the deck actions are available', async ({ page }) => {
+    for (const name of ['Skip', 'Save', 'Like'] as const) {
+      await expect(deckAction(page, name)).toBeVisible();
+    }
   });
 
   test('the content-type tabs are present', async ({ page }) => {
     for (const label of ['Movies', 'Series', 'Shorts']) {
-      await expect(page.getByRole('button', { name: new RegExp(label) })).toBeVisible();
+      // A tablist since the redesign — Movies, Series and Shorts are tabs, not buttons.
+      await expect(page.getByRole('tab', { name: new RegExp(label) })).toBeVisible();
     }
   });
 

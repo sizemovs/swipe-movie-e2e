@@ -7,6 +7,12 @@ export const APP = '/?app=1';
 
 export const deckTitle = (page: Page) => page.locator('.swipe-card-area h2').first();
 
+// The October redesign replaced the round ♥ / ✕ buttons with labelled ones —
+// Skip, Save, Like — under the card. Found by their accessible names, so the
+// next restyle does not break the suite the way the last one did.
+export const deckAction = (page: Page, name: 'Like' | 'Skip' | 'Save') =>
+  page.getByRole('button', { name, exact: true }).first();
+
 // Desktop and mobile are mirror images here: the header renders a "Log in"
 // link and an in-app "Sign In" button, and hides whichever one does not belong
 // to that viewport. Matching on visibility keeps one locator honest for both.

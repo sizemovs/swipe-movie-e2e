@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 import { APP, waitForContent } from './app';
 
 // Signed out, the landing page and the swipe deck are open. Everything that

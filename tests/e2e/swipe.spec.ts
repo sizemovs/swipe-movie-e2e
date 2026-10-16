@@ -1,5 +1,6 @@
-import { test, expect, Page } from '@playwright/test';
-import { APP } from './app';
+import type { Page } from '@playwright/test';
+import { test, expect } from './test';
+import { APP, deckAction } from './app';
 
 const currentTitle = (page: Page) => page.locator('.swipe-card-area h2').first();
 
@@ -12,7 +13,7 @@ test.describe('Swiping through the deck', () => {
   test('liking a card brings up the next one', async ({ page }) => {
     const before = await currentTitle(page).textContent();
 
-    await page.locator('.action-circle', { hasText: '♥' }).click();
+    await deckAction(page, 'Like').click();
 
     await expect(currentTitle(page)).not.toHaveText(before ?? '', { timeout: 15_000 });
   });
@@ -20,7 +21,7 @@ test.describe('Swiping through the deck', () => {
   test('skipping a card brings up the next one', async ({ page }) => {
     const before = await currentTitle(page).textContent();
 
-    await page.locator('.action-circle', { hasText: '✕' }).click();
+    await deckAction(page, 'Skip').click();
 
     await expect(currentTitle(page)).not.toHaveText(before ?? '', { timeout: 15_000 });
   });
@@ -33,7 +34,7 @@ test.describe('Swiping through the deck', () => {
       expect(title, `card ${i + 1} should have a title`).not.toBe('');
       seen.push(title);
 
-      await page.locator('.action-circle', { hasText: '✕' }).click();
+      await deckAction(page, 'Skip').click();
       await expect(currentTitle(page)).not.toHaveText(title, { timeout: 15_000 });
     }
 

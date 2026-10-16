@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 import { APP, waitForContent } from './app';
 
 // The August restructure turned "/" into a marketing page built around
